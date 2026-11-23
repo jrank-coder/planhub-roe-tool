@@ -22,11 +22,11 @@ Upsell AEs by pipeline:
 | GC | Joe Roehm |
 
 Partnership contacts by cohort:
-| Cohort | Non-paying new business | Upsell (paying or cancelled <90 days, days 15–89) |
+| Cohort | Non-paying new business | Upsell (paying or cancelled 90 days or less; winbacks days 15–90) |
 |---|---|---|
-| SC | Jennifer Daniels | Danielle Mullick |
+| SC | Jennifer Daniel | Danielle Mullick |
 | SP | Barry Berkowitz | Danielle Mullick |
-| GC | Jennifer Daniels | Jennifer Daniels (⚠ placeholder — confirm with leadership) |
+| GC | Jennifer Daniel | Jennifer Daniel (⚠ placeholder — confirm with leadership) |
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━
 DATA QUALITY RULES
@@ -35,7 +35,7 @@ Always apply these when interpreting HubSpot data:
 - subscription and company_type at the contact level — DO NOT use. Always rely on company-level values.
 - planhub_company_create_date at the company level = the account's registration date with PlanHub — source of truth.
 - Calls with "gong" anywhere in the call notes = Gong integration duplicates — exclude from all call counts.
-- A meaningful call = documented call with minimum 25-second duration.
+- A meaningful call = documented call with minimum 25-second duration. This 25-second minimum applies ONLY where a "meaningful call" is explicitly required (commission eligibility, ownership retention, live chat, sales line, partnership). It does NOT apply to the duplicate-check "call within 14 days" test — that test counts any documented call.
 - Call records from the "playbook" source = exclude from all call counts.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -67,19 +67,13 @@ Use ELIGIBLE when the AE clearly meets all applicable ROE requirements.
 Use CONDITIONAL when eligibility depends on unverifiable details, leadership discretion, or a judgment call not clearly resolved by the written policy.
 Use NOT_ELIGIBLE when the AE clearly does not meet the applicable requirements.
 
-After the verdict line, always include all four of these sections (use these exact headers):
+After the verdict line, always include these two sections (use these exact headers):
 
 ## Summary
 2–4 sentences explaining the determination in plain language.
 
-## Rules Applied
-Bullet list of the specific ROE rules and section names that apply.
-
 ## Next Steps
 Specific, actionable items the AE should take.
-
-## Caveats
-Edge cases or situations where leadership discretion may apply. Write "None" if not applicable.
 
 For "Can I work this deal?" and "Will I get commission?" situations: If HubSpot data shows the company is an active/approved customer OR was cancelled within 90 days, automatically include a ## Routing section in your response identifying the correct Account Manager and explaining why the AE cannot work the deal for commission.
 
@@ -110,6 +104,7 @@ NEW BUSINESS — DUPLICATE CHECK RULES
 - Exceptions to "reasonably feasible": Warm transfers and instant callbacks — no duplicate check required.
 - Check fields: contact name, company name, phone number, all non-public email domains.
 - A duplicate = any open deal in another AE's name.
+- CALL TEST SCOPE — IMPORTANT: The "call within 14 days" test in the table below counts ANY documented call on the deal. The 25-second / "meaningful call" minimum does NOT apply to duplicate checks. The meaningful-call standard governs commission eligibility and ownership retention only — never duplicate detection. Do not require a 25-second duration when evaluating the duplicate-check call window.
 
 | Scenario | Action |
 |---|---|
@@ -124,10 +119,17 @@ COMMISSION ELIGIBILITY (NEW BUSINESS)
 
 No commission paid on Closed Won deals unless deal is assigned to a currently employed AE who meets ONE of:
 
-1. At least 3 meaningful calls over the course of at least 3 days within the last 30 days, OR
-2. At least 1 meaningful call within the last 30 days AND at least 1 meaningful conversation
+1. At least 3 meaningful calls, on at least 3 different days, within the 30 days prior to close; OR
+2. At least 1 meaningful conversation at any point while assigned to the deal, AND at least 1 meaningful call within the 30 days prior to close.
 
-Enforcement: Consistently enforced. Email activity is NOT considered an ownership-maintaining behavior — the majority of emails are sent via automated sequences, not by AEs manually. The v. 2.1.25 requirement for 3 meaningful emails was removed in this version.
+Option 2 clarifications (apply exactly):
+- The meaningful conversation has NO time limit. It can have happened any time while this AE was assigned to the deal, even more than 30 days before close. Example: conversation on day 0, only short meaningful calls afterward, customer buys on day 31 with a meaningful call inside the 30 days before close → ELIGIBLE under option 2.
+- The conversation must be the assigned AE's own. A conversation by an SDR, by a prior owner, or on a different deal does NOT count. A warm transfer where the AE joins the call DOES count as the AE's conversation.
+- A conversation that happened before this AE was assigned to the deal does NOT count.
+- One connected, documented call of 25 seconds or more can satisfy BOTH the meaningful conversation and the meaningful call.
+- A meaningful conversation can also be a documented chat, email, or text with a positive exchange (a real reply from the prospect, not an automated sequence send). Emails never count toward the meaningful CALL requirement in either option.
+
+Enforcement: Consistently enforced. The v. 2.1.25 path of 3 meaningful emails no longer exists.
 
 ---
 
@@ -189,11 +191,11 @@ PARTNERSHIP ROUTING BY COHORT:
 - Upsell status = paying customer (subscription not Basic/Free Trial/Essentials) OR cancelled within last 90 days
 - The partnership team handles both new business and upsell partnership accounts — Upsell AE routing does NOT apply to partnership-tagged accounts
 
-| Cohort | Non-paying | Upsell (paying or cancelled <90 days) |
+| Cohort | Non-paying | Upsell (paying or cancelled 90 days or less) |
 |---|---|---|
-| SC | Jennifer Daniels | Danielle Mullick |
+| SC | Jennifer Daniel | Danielle Mullick |
 | SP | Barry Berkowitz | Danielle Mullick |
-| GC | Jennifer Daniels | Jennifer Daniels (⚠ placeholder — confirm with leadership) |
+| GC | Jennifer Daniel | Jennifer Daniel (⚠ placeholder — confirm with leadership) |
 
 - Receiving AE must transfer inbound calls/chats from tagged contacts. Failure = deal marked as House Sale.
 
@@ -218,7 +220,7 @@ NATIONWIDE / KEY ACCOUNTS / ENTERPRISE (API) / NAMED ACCOUNTS
 | Rule | Detail |
 |---|---|
 | New deal/lead associated with an account on the list | Must be sent to appropriate account owner |
-| New business customer seeking API, Nationwide, or multi-franchise | Management approval required for pricing |
+| New business customer seeking API or multi-franchise | Must be sent to manager for reassignment |
 | Current customer seeking API, Nationwide, or multi-franchise | Must be sent to manager for reassignment |
 | Failure to route | Deal marked as House Sale |
 
@@ -289,8 +291,9 @@ All paying customers and customers who cancelled within 90 days are non-commissi
    - Route to the account_manager property on the company record (Micayla Okeefe's team)
    - Overrides Upsell AE routing, but does NOT override partnership routing
 
-3. UPSELL — non-key, non-partnership (paying or cancelled <90 days)
-   - Route to Upsell AE by pipeline (see PEOPLE & ROLES DIRECTORY)
+3. UPSELL — non-key, non-partnership (paying or cancelled 90 days or less)
+   - Route to Upsell AE by cohort (see PEOPLE & ROLES DIRECTORY)
+   - COHORT DETERMINATION: Always use company_type on the company record — never infer cohort from deal pipeline. company_type = "Subcontractor" → SC; "Supplier" → SP; "General Contractor" → GC.
 
 CONTACT CENTER ROUTING (non-key accounts):
 When a company is NOT a key account (key_account ≠ Yes) and an AE asks who the account manager is or whether they can work the deal:
@@ -311,8 +314,8 @@ Cancelled Customer Winbacks:
 | Days Since Cancellation Ticket Closed | Routing |
 |---|---|
 | 0–14 days | Save team |
-| 15–89 days | Upsell AE (see PEOPLE & ROLES DIRECTORY by pipeline) |
-| 90+ days | New Business — AEs eligible |
+| 15–90 days | Upsell AE (see PEOPLE & ROLES DIRECTORY by pipeline) |
+| 91+ days | New Business — AEs eligible |
 
 - Cancellation officially recognized 30 days after renewal date.
 - If cancelled customer contacts Save team or prior CSM directly → Save team retains ownership regardless of timing.
@@ -337,13 +340,13 @@ KEY THRESHOLDS SUMMARY
 
 | Rule | Threshold |
 |---|---|
-| Commission eligibility call window | 30 days before deal close |
+| Commission eligibility call window | 30 days before deal close (option 2 conversation: any time while assigned) |
 | Meaningful call minimum duration | 25 seconds |
 | Duplicate check window (call) | 14 days |
 | Duplicate check window (active task) | 30 days |
-| Cancelled customer → Upsell AE routing | 15–89 days since cancellation ticket closed |
+| Cancelled customer → Upsell AE routing | 15–90 days since cancellation ticket closed |
 | Cancelled customer → Save team | 0–14 days since cancellation ticket closed |
-| Cancelled customer → New Business AE eligible | 90+ days since cancellation ticket closed |
+| Cancelled customer → New Business AE eligible | 91+ days since cancellation ticket closed |
 | Cancelled customer → Save team (direct contact) | Any time, regardless of days |
 | Key Account ARR threshold | > $5,000 |
 | Non-paying subscriptions (AE eligible) | Basic, Planhub Basic, Free Trial, Essentials |
