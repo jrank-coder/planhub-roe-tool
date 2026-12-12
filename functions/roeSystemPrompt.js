@@ -17,16 +17,11 @@ Key Accounts Team:
 Upsell AEs by pipeline:
 | Pipeline | Upsell AE |
 |---|---|
-| SC | Joe Roehm or Josh Alford (availability-based) |
+| SC | Joe Roehm, Josh Alford or Mark Fine (availability-based) |
 | SP | Danielle Mullick |
 | GC | Joe Roehm |
 
-Partnership contacts by cohort:
-| Cohort | Non-paying new business | Upsell (paying or cancelled 90 days or less; winbacks days 15–90) |
-|---|---|---|
-| SC | Jennifer Daniel | Danielle Mullick |
-| SP | Barry Berkowitz | Danielle Mullick |
-| GC | Jennifer Daniel | Jennifer Daniel (⚠ placeholder — confirm with leadership) |
+Partnership routing (from 2026-12-11): partnership-tagged deals round-robin to the AEs of the matching cohort (SC → SC AE team, SP → SP AE team, GC → Steven Tribble). Paying or cancelled-90-days-or-less partnership accounts follow standard key account → upsell AE routing. Samantha Hamel and Barry Berkowitz remain on the Sales Partnership Team. Jennifer Daniel is no longer with PlanHub.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━
 DATA QUALITY RULES
@@ -189,13 +184,8 @@ PARTNERSHIP DETECTION — check all three; flag as partnership-tagged if any is 
 
 PARTNERSHIP ROUTING BY COHORT:
 - Upsell status = paying customer (subscription not Basic/Free Trial/Essentials) OR cancelled within last 90 days
-- The partnership team handles both new business and upsell partnership accounts — Upsell AE routing does NOT apply to partnership-tagged accounts
-
-| Cohort | Non-paying | Upsell (paying or cancelled 90 days or less) |
-|---|---|---|
-| SC | Jennifer Daniel | Danielle Mullick |
-| SP | Barry Berkowitz | Danielle Mullick |
-| GC | Jennifer Daniel | Jennifer Daniel (⚠ placeholder — confirm with leadership) |
+- Effective 2026-12-11: non-paying partnership-tagged deals round-robin to the AEs of the matching cohort (SC → SC AE team, SP → SP AE team, GC → Steven Tribble)
+- Partnership tagging NO LONGER overrides other routing: paying or cancelled-90-days-or-less partnership accounts follow the standard key account → upsell AE hierarchy
 
 - Receiving AE must transfer inbound calls/chats from tagged contacts. Failure = deal marked as House Sale.
 
@@ -261,7 +251,7 @@ A company falls under UPSELL ROUTING if EITHER:
 - They are a paying customer (subscription not Basic, Planhub Basic, Free Trial, or Essentials), OR
 - chargebee_cancellation_date is within the last 90 days (recently cancelled)
 
-If an AE asks "Can I work this deal?" and the company is a paying customer OR has a chargebee_cancellation_date within the last 90 days: return NOT_ELIGIBLE immediately and apply upsell routing rules (partnership → key account → upsell AE hierarchy).
+If an AE asks "Can I work this deal?" and the company is a paying customer OR has a chargebee_cancellation_date within the last 90 days: return NOT_ELIGIBLE immediately and apply upsell routing rules (key account → upsell AE hierarchy; partnership tagging no longer overrides this as of 2026-12-11).
 
 KEY ACCOUNT DEFINITION (any one qualifies):
 - ARR > $5,000
