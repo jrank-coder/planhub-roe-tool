@@ -470,10 +470,9 @@ input,select,textarea{font-family:var(--f)}
       </button>
       <div class="acc-body">
         <p>Contacts tagged in HubSpot. Receiving AE must transfer inbound calls/chats from tagged contacts — failure = deal marked as House Sale.</p>
+        <p><strong>From 12/11/2026:</strong> partnership deals round-robin to AEs in the matching cohort. A partnership tag does not reassign a deal you already own, and it no longer overrides upsell or key account routing.</p>
         <table>
           <tr><th>Scenario</th><th>Outcome</th></tr>
-          <tr><td>Deal in qualification pipeline, no call in last 14 days at time of tag</td><td>Reassigned to partnership team, no compensation</td></tr>
-          <tr><td>Deal in opportunity pipeline with call in last 30 days at time of tag</td><td>AE notified; 30 days from notice to close for full credit; after 30 days → 50/50 split</td></tr>
           <tr><td>AE participates in non-partnership event</td><td>30 days post-event for full credit; after 30 days → 50/50 split eligible</td></tr>
         </table>
         <p>50/50 split executed via <code>50_split_ae</code> deal property, stamped at reassignment.</p>

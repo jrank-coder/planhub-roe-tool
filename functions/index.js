@@ -168,6 +168,7 @@ async function lookupHubSpotOwner(email, apiKey) {
 // ─── URL type detection ──────────────────────────────────────────────────────
 
 function parseHubSpotUrl(url) {
+  // Legacy format: /deal/123, /company/123, /contact/123
   const dealMatch = url.match(/\/deal\/(\d+)/);
   if (dealMatch) return { type: "deal", id: dealMatch[1] };
 
@@ -176,6 +177,16 @@ function parseHubSpotUrl(url) {
 
   const contactMatch = url.match(/\/contact\/(\d+)/);
   if (contactMatch) return { type: "contact", id: contactMatch[1] };
+
+  // Modern format: /record/0-1/123 (contact), /record/0-2/123 (company), /record/0-3/123 (deal)
+  const recordMatch = url.match(/\/record\/(0-\d+)\/(\d+)/);
+  if (recordMatch) {
+    const objectTypeId = recordMatch[1];
+    const id = recordMatch[2];
+    if (objectTypeId === "0-1") return { type: "contact", id };
+    if (objectTypeId === "0-2") return { type: "company", id };
+    if (objectTypeId === "0-3") return { type: "deal", id };
+  }
 
   return null;
 }
@@ -464,7 +475,7 @@ async function fetchContactData(contactId, apiKey, label = "Contact") {
 
 async function fetchCompanyProperties(companyId, headers) {
   const companyProps = [
-    "name", "subscription", "chargebee_status",
+    "name", "company_type", "subscription", "chargebee_status",
     "chargebee_cancellation_date", "chargebee_activation_date",
     "planhub_company_create_date", "domain", "phone",
     "key_account", "account_manager", "n90_day_success_manager",
@@ -483,6 +494,7 @@ async function fetchCompanyProperties(companyId, headers) {
 
   return [
     `Company: ${cp.name || "Unknown"}`,
+    `Company type (cohort): ${cp.company_type || "Unknown"}`,
     `Domain: ${cp.domain || "Unknown"}`,
     `Phone: ${cp.phone || "Unknown"}`,
     `Subscription (company-level): ${cp.subscription || "Unknown"}`,

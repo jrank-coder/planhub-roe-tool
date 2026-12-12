@@ -189,12 +189,11 @@ PARTNERSHIP ROUTING BY COHORT:
 
 - Receiving AE must transfer inbound calls/chats from tagged contacts. Failure = deal marked as House Sale.
 
-When deal exists in AE's name at time of partnership/event tagging:
+Partnership tagging does NOT reassign a deal (effective 2026-12-11). If a deal is already in an AE's name when it gets a partnership tag, the AE keeps it; no reassignment, no 50/50 split from the tag.
 
+Events:
 | Scenario | Outcome |
 |---|---|
-| Deal in qualification pipeline, no call in last 14 days | Reassigned to partnership team, no compensation |
-| Deal in opportunity pipeline with call in last 30 days | AE notified; 30 days from notice date to close for full credit; after 30 days → 50/50 split |
 | AE participates in non-partnership event | 30 days post-event to close for full credit; after 30 days → 50/50 split eligible |
 
 - 50/50 split execution: Automated via HubSpot workflow using the 50_split_ae deal property, stamped at time of reassignment. Actively executed in commission calculations.
